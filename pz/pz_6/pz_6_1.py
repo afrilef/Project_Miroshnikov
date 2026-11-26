@@ -3,12 +3,15 @@
 # его элементов AK, которые удовлетворяют неравенству AK < A10. Если таких
 # элементов нет, то вывести 0.
 
-A = [15, 22, 8, 10, 4, 19, 3, 7, 12, 9]
+from random import*
 
-resultat = 0
-for x in A:
-    if x < A[-1]:
-        result = x
+A = [randint(1, 25) for i in range(10)] # список по условию
+
+resultat = 0 # сюда переприсваивает
+
+for x in A: # цикл
+    if x < A[-1]: # неравенство AK < A10
+        resultat = x # переприсванивание
         break
 
-print(resultat)
+print(resultat) # вывод

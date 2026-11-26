@@ -5,7 +5,7 @@
 
 from random import*
 
-while True:
+while True: # проверка типа с условием N >= 2
     try:
         N = int(input('Введите размер списка: '))
         if N >= 2:
@@ -14,19 +14,19 @@ while True:
     except ValueError:
         print('Ошибка, введите целое число!')
 
-A = [randint(-50, 50) for i in range(N)]
+A = [randint(-50, 50) for i in range(N)] # генерация списка
 print('Исходный список:', A)
 
-min_raznitsa = abs(A[0] - A[1])
-indx1 = 0
+min_raznitsa = abs(A[0] - A[1]) # задаем 'исходную' разницу (abs - модуль)
+indx1 = 0 # переменные индексов
 indx2 = 1
 
-for i in range(N - 1):
-    for j in range(i + 1, N):
-        raznitsa = abs(A[i] - A[j])
-        if raznitsa < min_raznitsa:
-            min_raznitsa = raznitsa
-            indx1 = i
+for i in range(N - 1): # цикл на первое число
+    for j in range(i + 1, N): # цикл на 2 число (range прописан так, чтобы они были разными)
+        raznitsa = abs(A[i] - A[j]) # задаем обычную разницу
+        if raznitsa < min_raznitsa: # проверяем с 'исходной' разницей
+            min_raznitsa = raznitsa # переприсваиваем если разница новая ближе чем 'исходная'
+            indx1 = i # переприсваиваем индексы
             indx2 = j
 
 print('индексы 2-ух ближайших элементов:', indx1 + 1, indx2 + 1)
